@@ -1,0 +1,193 @@
+@import "primeicons/primeicons.css";
+
+:root {
+  --crm-green: #16a34a;
+  --crm-blue: #2563eb;
+  --crm-dark: #102a43;
+  --crm-surface: #f8fafc;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef6ff 100%);
+  color: var(--crm-dark);
+}
+
+body {
+  min-height: 100vh;
+}
+
+.container {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  border-radius: 12px;
+}
+
+app-login-form,
+app-user-register {
+  display: flex;
+  flex: 1;
+}
+
+.auth-page-shell {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.auth-page-shell form {
+  width: min(100%, 560px);
+}
+
+.form-shell {
+  padding: 2rem 0 3rem;
+}
+
+.form-card {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid rgba(59, 130, 246, 0.1);
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(30, 64, 175, 0.08);
+}
+
+.form-card.form-card-narrow {
+  max-width: 560px;
+}
+
+.form-header {
+  margin-bottom: 1.5rem;
+}
+
+.form-eyebrow {
+  margin: 0 0 0.4rem;
+  color: #3b82f6;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.form-card h1 {
+  margin: 0;
+  color: var(--crm-dark);
+}
+
+.form-card label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.form-card .p-inputtext {
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.data-card {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid rgba(59, 130, 246, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(15, 118, 110, 0.08);
+}
+
+.filter-field {
+  max-width: 320px;
+  margin-bottom: 1rem;
+}
+
+.filter-field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.filter-field input {
+  width: 100%;
+}
+
+.table-scroll {
+  display: block;
+  overflow-x: auto;
+}
+
+.table-scroll table {
+  width: 100%;
+  min-width: 620px;
+}
+
+@media (max-width: 600px) {
+  .form-card {
+    padding: 1.25rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions > * {
+    width: 100%;
+  }
+}
+
+.page-shell {
+  padding: 2rem 0 3rem;
+}
+
+.page-shell .page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-shell .eyebrow {
+  margin: 0 0 0.4rem;
+  color: #2563eb;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.page-shell h1 {
+  margin: 0;
+  color: var(--crm-dark);
+}
+
+@media (max-width: 600px) {
+  .page-shell .page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+

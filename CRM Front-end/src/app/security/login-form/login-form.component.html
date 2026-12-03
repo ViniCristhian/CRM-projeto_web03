@@ -1,0 +1,31 @@
+<div class="container auth-page-shell login-shell">
+  <form autocomplete="off" #f="ngForm" (ngSubmit)="login(user.value, password.value)">
+    <div class="login-card">
+      <div class="title">
+        <p class="eyebrow">CRM</p>
+        <h1>Login</h1>
+      </div>
+
+      <div *ngIf="msg" class="alert-box" role="alert" aria-live="assertive">
+        {{ msg }}
+      </div>
+
+      <div class="field-group">
+        <label for="email">E-mail</label>
+        <input id="email" pInputText type="email" name="user" placeholder="nome@empresa.com"
+          ngModel required #user>
+      </div>
+
+      <div class="field-group">
+        <label for="senha">Senha</label>
+        <input id="senha" pInputText type="password" name="password" placeholder="Sua senha"
+          ngModel required #password>
+      </div>
+
+      <div class="actions">
+        <button pButton type="submit" label="Login" [disabled]="!f.valid"></button>
+        <a pButton label="Cadastrar" routerLink="/users/new"></a>
+      </div>
+    </div>
+  </form>
+</div>
