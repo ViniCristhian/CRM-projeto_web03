@@ -10,9 +10,12 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
+import org.springframework.beans.factory.annotation.Value;
+
 public class CorsFilter implements Filter {
 
-    private final String originAllowed = "http://localhost:4200";
+    @Value("${crm.cors.allowed-origin}")
+    private String originAllowed;
 
     @Override
     public void doFilter(ServletRequest req, ServletResponse resp, FilterChain chain) throws IOException, ServletException {

@@ -1,18 +1,18 @@
-CREATE TABLE PERMISSOES (
+CREATE TABLE permissoes (
     id        INT PRIMARY KEY,
     descricao VARCHAR(50) NOT NULL
 );
 
-CREATE TABLE PERFIS_PERMISSOES (
+CREATE TABLE perfis_permissoes (
     id_perfil    INT NOT NULL,
     id_permissao INT NOT NULL,
     PRIMARY KEY (id_perfil, id_permissao),
-    CONSTRAINT fk_perfis_permissoes_perfil FOREIGN KEY (id_perfil) REFERENCES PERFIS (id_perfil),
-    CONSTRAINT fk_perfis_permissoes_permissao FOREIGN KEY (id_permissao) REFERENCES PERMISSOES (id)
+    CONSTRAINT fk_perfis_permissoes_perfil FOREIGN KEY (id_perfil) REFERENCES perfis (id_perfil),
+    CONSTRAINT fk_perfis_permissoes_permissao FOREIGN KEY (id_permissao) REFERENCES permissoes (id)
 );
 
 -- Inserção de Permissões
-INSERT INTO PERMISSOES VALUES
+INSERT INTO permissoes VALUES
     (1, 'ROLE_REGISTER_USER'),
     (2, 'ROLE_REMOVE_USER'),
     (3, 'ROLE_SEARCH_USER'),
@@ -48,7 +48,7 @@ INSERT INTO PERMISSOES VALUES
     (33, 'ROLE_SEARCH_SECTOR');
 
 -- Permissões para cada perfil
-INSERT INTO PERFIS_PERMISSOES VALUES
+INSERT INTO perfis_permissoes VALUES
     (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9),
     (1, 10), (1, 11), (1, 12), (1, 13), (1, 14), (1, 15), (1, 16), (1, 17),
     (1, 18), (1, 19), (1, 20), (1, 21), (1, 22), (1, 23), (1, 24), (1, 25),

@@ -1,17 +1,30 @@
 spring:
   application:
     name: crm-api
-
   datasource:
-    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:crm_pra_tu_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:crm_pra_tu_db}?createDatabaseIfNotExist=true&useSSL=false&useTimezone=true&serverTimezone=UTC
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
-    show-sql: true
+    show-sql: false
     open-in-view: true
-    hibernate.ddl-auto: none
+    hibernate:
+      ddl-auto: none
 
   flyway:
     enabled: true
+
+server:
+  port: ${PORT:8080}
+
+crm:
+  cors:
+    allowed-origin: ${FRONT_URL:http://localhost:4200}
+  jwt:
+    access-token-seconds: ${JWT_ACCESS_TOKEN_SECONDS:3600}
+    private-key: ${JWT_PRIVATE_KEY:}
+  cookie:
+    path: ${COOKIE_PATH:/auth}
+    secure: ${COOKIE_SECURE:false}

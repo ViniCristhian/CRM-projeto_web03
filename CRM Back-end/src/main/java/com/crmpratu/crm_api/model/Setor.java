@@ -12,7 +12,7 @@ import jakarta.validation.constraints.NotBlank;
 import java.util.List;
 
 @Entity
-@Table(name = "SETORES")
+@Table(name = "setores")
 public class Setor {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

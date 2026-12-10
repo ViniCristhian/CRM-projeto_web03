@@ -14,7 +14,7 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
-@Table(name = "INTERACOES")
+@Table(name = "interacoes")
 public class Interacao {
 
 	@Id

@@ -12,7 +12,7 @@ import jakarta.validation.constraints.NotBlank;
 import java.util.List;
 
 @Entity
-@Table(name = "TIPOS_INTERACAO")
+@Table(name = "tipos_interacao")
 public class TipoInteracao {
 
 	@Id

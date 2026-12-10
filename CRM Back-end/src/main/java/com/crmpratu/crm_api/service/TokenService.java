@@ -11,6 +11,7 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -23,11 +24,17 @@ public class TokenService {
     private final JwtEncoder encoder;
     private final JwtDecoder decoder;
     private final UsuarioRepository usuarioRepository;
+    private final long accessTokenSeconds;
 
-    public TokenService(JwtEncoder encoder, JwtDecoder decoder, UsuarioRepository usuarioRepository) {
+    public TokenService(
+            JwtEncoder encoder,
+            JwtDecoder decoder,
+            UsuarioRepository usuarioRepository,
+            @Value("${crm.jwt.access-token-seconds}") long accessTokenSeconds) {
         this.encoder = encoder;
         this.decoder = decoder;
         this.usuarioRepository = usuarioRepository;
+        this.accessTokenSeconds = accessTokenSeconds;
     }
 
     public String generateToken(Authentication authentication) {
@@ -44,7 +51,7 @@ public class TokenService {
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("self")
                 .issuedAt(now)
-                .expiresAt(now.plus(1, ChronoUnit.HOURS)) // Token expira em 1 hora
+                .expiresAt(now.plus(accessTokenSeconds, ChronoUnit.SECONDS))
                 .subject(email)
                 .claim("authorities", authorities)
                 .claim("nome", nome)

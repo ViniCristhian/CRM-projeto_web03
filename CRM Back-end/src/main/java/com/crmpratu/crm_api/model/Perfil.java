@@ -1,6 +1,5 @@
 package com.crmpratu.crm_api.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -18,7 +17,7 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
-@Table(name = "PERFIS")
+@Table(name = "perfis")
 public class Perfil {
 
     @Id
@@ -37,7 +36,7 @@ public class Perfil {
     private List<Usuario> usuarios;
 
     @ManyToMany(fetch = FetchType.EAGER) // fetch = buscar - eager = ancioso
-    @JoinTable(name = "PERFIS_PERMISSOES", joinColumns = @JoinColumn(name = "id_perfil"), inverseJoinColumns = @JoinColumn(name = "id_permissao"))
+    @JoinTable(name = "perfis_permissoes", joinColumns = @JoinColumn(name = "id_perfil"), inverseJoinColumns = @JoinColumn(name = "id_permissao"))
     private List<Permissao> permissoes;
 
     public Perfil() { }

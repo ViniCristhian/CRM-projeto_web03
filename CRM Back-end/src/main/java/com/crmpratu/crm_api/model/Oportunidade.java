@@ -18,7 +18,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name = "OPORTUNIDADES")
+@Table(name = "oportunidades")
 public class Oportunidade {
 
 	@Id

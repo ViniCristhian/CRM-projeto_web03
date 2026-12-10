@@ -7,7 +7,7 @@ import jakarta.persistence.Table;
 import java.util.Objects;
 
 @Entity
-@Table(name = "PERMISSOES")
+@Table(name = "permissoes")
 public class Permissao {
 
     @Id

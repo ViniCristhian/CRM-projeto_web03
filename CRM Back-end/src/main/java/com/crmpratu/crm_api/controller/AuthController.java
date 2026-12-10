@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.beans.factory.annotation.Value;
 
 @RestController
 @RequestMapping("/auth")
@@ -26,14 +27,33 @@ public class AuthController {
     private final TokenService tokenService;
     private final AuthenticationManager authenticationManager;
     private final UserDetailsService userDetailsService;
+    private final String cookiePath;
+    private final boolean cookieSecure;
 
     public record LoginRequest(String email, String senha) {}
     public record LoginResponse(String accessToken) {}
 
-    public AuthController(TokenService tokenService, AuthenticationManager authenticationManager, UserDetailsService userDetailsService) {
+    public AuthController(
+            TokenService tokenService,
+            AuthenticationManager authenticationManager,
+            UserDetailsService userDetailsService,
+            @Value("${crm.cookie.path}") String cookiePath,
+            @Value("${crm.cookie.secure}") boolean cookieSecure) {
         this.tokenService = tokenService;
         this.authenticationManager = authenticationManager;
         this.userDetailsService = userDetailsService;
+        this.cookiePath = cookiePath;
+        this.cookieSecure = cookieSecure;
+    }
+
+    private ResponseCookie refreshTokenCookie(String value, long maxAge) {
+        return ResponseCookie.from("refreshToken", value)
+                .httpOnly(true)
+                .secure(cookieSecure)
+                .path(cookiePath)
+                .maxAge(maxAge)
+                .sameSite("Strict")
+                .build();
     }
 
     @PostMapping("/login")
@@ -44,13 +64,7 @@ public class AuthController {
         String accessToken = tokenService.generateToken(authentication);
         String refreshToken = tokenService.generateRefreshToken(authentication);
 
-        ResponseCookie cookie = ResponseCookie.from("refreshToken", refreshToken)
-                .httpOnly(true)
-                .secure(false)
-                .path("/auth")
-                .maxAge(REFRESH_TOKEN_DURATION_SEC)
-                .sameSite("Strict")
-                .build();
+        ResponseCookie cookie = refreshTokenCookie(refreshToken, REFRESH_TOKEN_DURATION_SEC);
 
         response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
         return new LoginResponse(accessToken);
@@ -67,9 +81,7 @@ public class AuthController {
                     String newAccessToken = tokenService.generateToken(authentication);
                     String newRefreshToken = tokenService.generateRefreshToken(authentication);
 
-                    ResponseCookie cookie = ResponseCookie.from("refreshToken", newRefreshToken)
-                            .httpOnly(true).secure(false).path("/auth")
-                            .maxAge(REFRESH_TOKEN_DURATION_SEC).sameSite("Strict").build();
+                    ResponseCookie cookie = refreshTokenCookie(newRefreshToken, REFRESH_TOKEN_DURATION_SEC);
 
                     response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
                     return new LoginResponse(newAccessToken);
@@ -80,10 +92,7 @@ public class AuthController {
 
     @PostMapping("/logout")
     public String logout(HttpServletResponse response) {
-        ResponseCookie cookie = ResponseCookie.from("refreshToken", "")
-                .httpOnly(true).secure(false).path("/auth")
-                .maxAge(0)
-                .sameSite("Strict").build();
+        ResponseCookie cookie = refreshTokenCookie("", 0);
 
         response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
         return "Logout realizado com sucesso.";
