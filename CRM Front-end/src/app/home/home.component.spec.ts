@@ -29,7 +29,7 @@ describe('HomeComponent', () => {
   });
 
   it('should load dashboard metrics from the backend', () => {
-    const contasReq = httpMock.expectOne('http://localhost:8080/conta/list');
+    const contasReq = httpMock.expectOne('/api/conta/list');
     contasReq.flush([
       { id: 1 },
       { id: 2 },
@@ -37,7 +37,7 @@ describe('HomeComponent', () => {
       { id: 4 }
     ]);
 
-    const contatosReq = httpMock.expectOne('http://localhost:8080/contato/list');
+    const contatosReq = httpMock.expectOne('/api/contato/list');
     contatosReq.flush([
       { id: 1 },
       { id: 2 },
@@ -46,14 +46,14 @@ describe('HomeComponent', () => {
       { id: 5 }
     ]);
 
-    const oportunidadesReq = httpMock.expectOne('http://localhost:8080/oportunidade/list');
+    const oportunidadesReq = httpMock.expectOne('/api/oportunidade/list');
     oportunidadesReq.flush([
       { id: 1, estagioVenda: { estagio: 'Prospecção' } },
       { id: 2, estagioVenda: { estagio: 'Fechado Ganho' } },
       { id: 3, estagioVenda: { estagio: 'Negociação' } }
     ]);
 
-    const usuariosReq = httpMock.expectOne('http://localhost:8080/usuario/list');
+    const usuariosReq = httpMock.expectOne('/api/usuario/list');
     usuariosReq.flush([
       { id: 1 },
       { id: 2 }

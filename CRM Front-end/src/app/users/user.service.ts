@@ -3,14 +3,15 @@ import { Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { User } from '../core/model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
 
-  readonly registerUrl = 'http://localhost:8080/usuario/register';
-  readonly listUrl = 'http://localhost:8080/usuario/list';
+  readonly registerUrl = `${environment.apiUrl}/usuario/register`;
+  readonly listUrl = `${environment.apiUrl}/usuario/list`;
 
   constructor(private http: HttpClient) { }
 

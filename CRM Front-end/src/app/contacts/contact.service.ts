@@ -2,12 +2,13 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { Contact } from '../core/model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ContactService {
-  private readonly baseUrl = 'http://localhost:8080/contato';
+  private readonly baseUrl = `${environment.apiUrl}/contato`;
 
   constructor(private http: HttpClient) {}
 

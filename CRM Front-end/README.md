@@ -1,5 +1,10 @@
 # CrmUi
 
+## Publicacao
+
+- API: https://crm-projeto-web03.onrender.com
+- Front-end: https://crm-projeto-web03.onrender.com
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.0.
 
 ## Development server

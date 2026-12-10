@@ -2,12 +2,13 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { Client } from '../core/model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ClientService {
-  private readonly baseUrl = 'http://localhost:8080/conta';
+  private readonly baseUrl = `${environment.apiUrl}/conta`;
 
   constructor(private http: HttpClient) {}
 
